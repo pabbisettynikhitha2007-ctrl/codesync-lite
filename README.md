@@ -4,14 +4,9 @@ A real-time collaborative code interview platform where interviewers and candida
 
 Create an interview room, share the link, collaborate on code in real time, execute programs, communicate through video, and save structured interview feedback — all in one place.
 
-\<p align="center">   \<a href="[https://codesync-lite-nine.vercel.app](https://codesync-lite-nine.vercel.app)">\<strong>🌐 Live Demo\</strong>\</a> \</p>
+🌐 **Live Demo:** [CodeSync Lite](https://codesync-lite-nine.vercel.app)
 
 > ⏳ **Deployment Note:** The backend runs on Render's free tier. The first request after a period of inactivity may take 30–60 seconds while the server wakes up.
-
-
-
-\
-
 
 ---
 
@@ -91,11 +86,11 @@ Interviewers can submit feedback after completing an interview.
 
 Feedback covers three evaluation criteria:
 
-| Criteria        | Description                                                             |
-| --------------- | ----------------------------------------------------------------------- |
-| Problem Solving | Evaluates the candidate's approach to solving problems.                 |
-| Communication   | Evaluates how effectively the candidate explains their thought process. |
-| Code Quality    | Evaluates the structure and quality of the submitted code.              |
+| Criteria | Description |
+|---|---|
+| Problem Solving | Evaluates the candidate's approach to solving problems. |
+| Communication | Evaluates how effectively the candidate explains their thought process. |
+| Code Quality | Evaluates the structure and quality of the submitted code. |
 
 Additional comments can also be recorded. Feedback is stored in MongoDB for later review.
 
@@ -111,25 +106,25 @@ Interviewers can revisit earlier evaluations and review candidate performance.
 
 The platform follows a simple interview workflow:
 
-\<pre>
+```text
 Create Interview Room
-&#x20;       ↓
+        ↓
 Generate Shareable Room Link
-&#x20;       ↓
+        ↓
 Candidate Joins the Room
-&#x20;       ↓
+        ↓
 Establish Socket.IO Connection
-&#x20;       ↓
+        ↓
 Collaborative Coding + Video Call
-&#x20;       ↓
+        ↓
 Execute Code Using Judge0
-&#x20;       ↓
+        ↓
 Submit Interview Feedback
-&#x20;       ↓
+        ↓
 Store Feedback in MongoDB
-&#x20;       ↓
+        ↓
 Review Past Sessions
-\</pre>
+```
 
 ### Real-Time Collaboration Flow
 
@@ -145,17 +140,17 @@ Review Past Sessions
 
 ## 🧰 Technology Stack
 
-| Layer                   | Technology                          |
-| ----------------------- | ----------------------------------- |
-| Frontend                | React 19, Vite                      |
-| Routing                 | React Router v7                     |
-| Code Editor             | Monaco Editor                       |
-| Real-Time Communication | Socket.IO v4                        |
-| Video Calling           | Jitsi Meet                          |
-| Backend                 | Node.js, Express v5                 |
-| Database                | MongoDB Atlas, Mongoose             |
-| Code Execution          | Judge0 CE API                       |
-| Deployment              | Vercel (Frontend), Render (Backend) |
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, Vite |
+| Routing | React Router v7 |
+| Code Editor | Monaco Editor |
+| Real-Time Communication | Socket.IO v4 |
+| Video Calling | Jitsi Meet |
+| Backend | Node.js, Express v5 |
+| Database | MongoDB Atlas, Mongoose |
+| Code Execution | Judge0 CE API |
+| Deployment | Vercel (Frontend), Render (Backend) |
 
 ---
 
@@ -222,9 +217,7 @@ cd server
 npm run dev
 ```
 
-The backend runs on:
-
-`http://localhost:5000`
+The backend runs on `http://localhost:5000`.
 
 Start the frontend in a second terminal:
 
@@ -233,9 +226,7 @@ cd client
 npm run dev
 ```
 
-The frontend runs on:
-
-`http://localhost:5173`
+The frontend runs on `http://localhost:5173`.
 
 ### 5️⃣ Test Real-Time Collaboration
 
@@ -251,22 +242,22 @@ Create an interview room in one tab and join it from the other using the room li
 
 ### Room APIs
 
-| Method | Endpoint             | Request Body | Description                                 |
-| ------ | -------------------- | ------------ | ------------------------------------------- |
-| `POST` | `/api/rooms`         | `{ name }`   | Creates a new room and returns its room ID. |
-| `GET`  | `/api/rooms/:roomId` | None         | Retrieves room information.                 |
+| Method | Endpoint | Request Body | Description |
+|---|---|---|---|
+| `POST` | `/api/rooms` | `{ name }` | Creates a new room and returns its room ID. |
+| `GET` | `/api/rooms/:roomId` | None | Retrieves room information. |
 
 ### Feedback APIs
 
-| Method | Endpoint        | Request Body                                                                      | Description                         |
-| ------ | --------------- | --------------------------------------------------------------------------------- | ----------------------------------- |
-| `POST` | `/api/feedback` | `{ roomId, candidateName, problemSolving, communication, codeQuality, comments }` | Saves interview feedback.           |
-| `GET`  | `/api/feedback` | None                                                                              | Retrieves saved interview feedback. |
+| Method | Endpoint | Request Body | Description |
+|---|---|---|---|
+| `POST` | `/api/feedback` | `{ roomId, candidateName, problemSolving, communication, codeQuality, comments }` | Saves interview feedback. |
+| `GET` | `/api/feedback` | None | Retrieves saved interview feedback. |
 
 ### Code Execution API
 
-| Method | Endpoint       | Request Body         | Description                                          |
-| ------ | -------------- | -------------------- | ---------------------------------------------------- |
+| Method | Endpoint | Request Body | Description |
+|---|---|---|---|
 | `POST` | `/api/execute` | `{ code, language }` | Executes code through Judge0 and returns the output. |
 
 **Supported languages:** `javascript`, `python`, `java`, `cpp`.
@@ -277,17 +268,17 @@ Create an interview room in one tab and join it from the other using the room li
 
 CodeSync Lite uses Socket.IO events to coordinate participants and synchronise changes within interview rooms.
 
-| Direction       | Event             | Payload                |
-| --------------- | ----------------- | ---------------------- |
-| Client → Server | `join-room`       | `{ roomId, username }` |
-| Client → Server | `code-change`     | `{ roomId, code }`     |
-| Client → Server | `language-change` | `{ roomId, lang }`     |
-| Client → Server | `leave-room`      | `{ roomId, username }` |
-| Server → Client | `room-users`      | `[{ id, username }]`   |
-| Server → Client | `code-update`     | `{ code }`             |
-| Server → Client | `language-update` | `{ lang }`             |
-| Server → Client | `user-joined`     | `{ id, username }`     |
-| Server → Client | `user-left`       | `{ id, username }`     |
+| Direction | Event | Payload |
+|---|---|---|
+| Client → Server | `join-room` | `{ roomId, username }` |
+| Client → Server | `code-change` | `{ roomId, code }` |
+| Client → Server | `language-change` | `{ roomId, lang }` |
+| Client → Server | `leave-room` | `{ roomId, username }` |
+| Server → Client | `room-users` | `[{ id, username }]` |
+| Server → Client | `code-update` | `{ code }` |
+| Server → Client | `language-update` | `{ lang }` |
+| Server → Client | `user-joined` | `{ id, username }` |
+| Server → Client | `user-left` | `{ id, username }` |
 
 ---
 
@@ -337,11 +328,11 @@ CodeSync Lite uses Vercel for the frontend and Render for the backend.
 2. Connect the repository.
 3. Configure the following:
 
-| Setting        | Value           |
-| -------------- | --------------- |
-| Root Directory | `server`        |
-| Build Command  | `npm install`   |
-| Start Command  | `node index.js` |
+| Setting | Value |
+|---|---|
+| Root Directory | `server` |
+| Build Command | `npm install` |
+| Start Command | `node index.js` |
 
 4. Add the required environment variables:
 
@@ -360,10 +351,10 @@ JUDGE0_KEY=<optional-judge0-key>
 2. Import the repository.
 3. Configure the following:
 
-| Setting        | Value    |
-| -------------- | -------- |
+| Setting | Value |
+|---|---|
 | Root Directory | `client` |
-| Framework      | Vite     |
+| Framework | Vite |
 
 4. Add the backend URL as an environment variable:
 
@@ -399,15 +390,15 @@ Potential enhancements include:
 
 ## 👥 Team
 
-| Team Member         | Role                      | Key Contributions                                                     |
-| ------------------- | ------------------------- | --------------------------------------------------------------------- |
-| Riya Mehta          | Frontend / UI             | `App.jsx`, `pages/`                                                   |
-| Ramya S             | Real-Time Synchronisation | `server/socket.js`, `client/socket.js`, `CodeEditor.jsx`              |
-| Ridhi Mimani        | Backend / Database        | `server/index.js`, `models/`, `routes/rooms.js`, `routes/feedback.js` |
-| Pabbisetty Nikhitha | Integrations / Deployment | `routes/execute.js`, `VideoCall.jsx`, `FeedbackForm.jsx`, README      |
+| Team Member | Role | Key Contributions |
+|---|---|---|
+| Riya Mehta | Frontend / UI | `App.jsx`, `pages/` |
+| Ramya S | Real-Time Synchronisation | `server/socket.js`, `client/socket.js`, `CodeEditor.jsx` |
+| Ridhi Mimani | Backend / Database | `server/index.js`, `models/`, `routes/rooms.js`, `routes/feedback.js` |
+| Pabbisetty Nikhitha | Integrations / Deployment | `routes/execute.js`, `VideoCall.jsx`, `FeedbackForm.jsx`, README |
 
 ---
 
-\<p align="center">
-&#x20; \<strong>⚡ CodeSync Lite — Code Together. Think Together. Build Together.\</strong>
-\</p>
+<p align="center">
+  <strong>⚡ CodeSync Lite — Code Together. Think Together. Build Together.</strong>
+</p>
